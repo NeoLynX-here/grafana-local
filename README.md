@@ -1,7 +1,7 @@
 # Grafana Observability Stack — Setup Report
 
 **Host:** lynx-LOQ-15IRX9 (Lenovo LOQ 15IRX9, Linux)
-**Date:** July 2026
+
 **Goal:** Local + cloud-shipped monitoring stack — system metrics, logs, dashboards, and a failed-login alert.
 
 ---
