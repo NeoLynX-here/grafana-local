@@ -308,7 +308,7 @@ The `--web.enable-remote-write-receiver` flag is required for Alloy's `prometheu
 2. Under *"Import via grafana.com"*, enter dashboard ID **1860** and click **Load**.
    (This is Grafana's most-downloaded node_exporter dashboard, published at `grafana.com/grafana/dashboards/1860`.)
 3. Optionally rename it and pick a target folder.
-4. In the data source dropdown at the bottom (labelled **Prometheus**), select the Prometheus data source added in [6.1](#6.1).
+4. In the data source dropdown at the bottom (labelled **Prometheus**), select the Prometheus data source added in [6.1](#61-adding-data-sources).
 5. Click **Import**.
 6. On the rendered dashboard, check the `job` / `node` template-variable dropdowns at the top — they need to match whichever job label your node metrics actually carry (`integrations/node_exporter` from Alloy's embedded exporter, or `node` from the standalone Prometheus scrape on `:9100` — see §7 on the duplication between the two).
 
