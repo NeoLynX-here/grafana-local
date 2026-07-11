@@ -12,8 +12,8 @@
 |---|---|---|---|
 | Grafana OSS | Dashboards / alerting UI | apt package | systemd service |
 | Grafana Alloy | Metrics + log collection agent, ships to Grafana Cloud and local backends | apt package | systemd service |
-| Prometheus | Local metrics storage + scrape of `node_exporter` | manual binary | foreground process (see §6) |
-| Loki | Local log storage | manual binary | foreground process (see §6) |
+| Prometheus | Local metrics storage + scrape of `node_exporter` | manual binary | foreground process [see 7](#7) |
+| Loki | Local log storage | manual binary | foreground process [see 7](#7) |
 
 Data flow: Alloy collects host metrics (via its embedded `unix` exporter) and journal logs, forwards metrics to **both** Grafana Cloud and local Prometheus (via remote_write), and logs to **both** Grafana Cloud Loki and local Loki. A separate standalone Prometheus also directly scrapes `node_exporter` on `:9100` into its own local TSDB.
 
@@ -308,7 +308,7 @@ The `--web.enable-remote-write-receiver` flag is required for Alloy's `prometheu
 2. Under *"Import via grafana.com"*, enter dashboard ID **1860** and click **Load**.
    (This is Grafana's most-downloaded node_exporter dashboard, published at `grafana.com/grafana/dashboards/1860`.)
 3. Optionally rename it and pick a target folder.
-4. In the data source dropdown at the bottom (labelled **Prometheus**), select the Prometheus data source added in §6.1.
+4. In the data source dropdown at the bottom (labelled **Prometheus**), select the Prometheus data source added in [6.1](#6.1).
 5. Click **Import**.
 6. On the rendered dashboard, check the `job` / `node` template-variable dropdowns at the top — they need to match whichever job label your node metrics actually carry (`integrations/node_exporter` from Alloy's embedded exporter, or `node` from the standalone Prometheus scrape on `:9100` — see §7 on the duplication between the two).
 
