@@ -88,8 +88,8 @@ prometheus.remote_write "metrics_service" {
   endpoint {
     url = "https://prometheus-prod-43-prod-ap-south-1.grafana.net/api/prom/push"
     basic_auth {
-      username = "3355524"
-      password = "XXXX"
+      username = "XXXX"  # - "username from grafana cloud"
+      password = "XXXX"  # - "passwd from cloud "
     }
   }
 }
@@ -98,8 +98,8 @@ loki.write "grafana_cloud_loki" {
   endpoint {
     url = "https://logs-prod-028.grafana.net/loki/api/v1/push"
     basic_auth {
-      username = "1673437"
-      password = "XXXX"
+      username = "XXXX"  # - "username from grafana cloud"
+      password = "XXXX"  # - "passwd from cloud "
     }
   }
 }
