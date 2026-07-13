@@ -10,10 +10,10 @@
 
 | Component | Role | Install method | Persistence |
 |---|---|---|---|
-| Grafana OSS | Dashboards / alerting UI | apt package | systemd service |
-| Grafana Alloy | Metrics + log collection agent, ships to Grafana Cloud and local backends | apt package | systemd service |
-| Prometheus | Local metrics storage + scrape of `node_exporter` | manual binary | foreground process see [7](#7-known-issues--open-items) |
-| Loki | Local log storage | manual binary | foreground process see [7](#7-known-issues--open-items) |
+| [Grafana OSS](https://grafana.com/oss/grafana/) | Dashboards / alerting UI | apt package | systemd service |
+| [Grafana Alloy](https://grafana.com/oss/alloy/) | Metrics + log collection agent, ships to Grafana Cloud and local backends | apt package | systemd service |
+| [Prometheus](https://prometheus.io/) | Local metrics storage + scrape of `node_exporter` | manual binary | foreground process see [7](#7-known-issues--open-items) |
+| [Loki](https://grafana.com/oss/loki/) | Local log storage | manual binary | foreground process see [7](#7-known-issues--open-items) |
 
 Data flow: Alloy collects host metrics (via its embedded `unix` exporter) and journal logs, forwards metrics to **both** Grafana Cloud and local Prometheus (via remote_write), and logs to **both** Grafana Cloud Loki and local Loki. A separate standalone Prometheus also directly scrapes `node_exporter` on `:9100` into its own local TSDB.
 
