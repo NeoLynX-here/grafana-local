@@ -329,6 +329,30 @@ This alert reads `/var/log/auth.log` through Loki (already shipped there by Allo
 7. Choose or create a **Contact point** for notifications.
 8. **Save rule and exit**.
 
+### 6.4 Viewing and Querying Logs
+
+Logs collected by Grafana Alloy are shipped to Loki and can be queried using LogQL. Grafana provides a dedicated interface for ad-hoc log querying and troubleshooting.
+
+**How to Access the Log View:**
+1. In the Grafana left-hand navigation menu, click on **Explore** (the compass icon).
+2. In the top-left dropdown menu, select your **Loki** data source.
+3. Enter a LogQL query in the code box and click **Run query** (or `Shift + Enter`) to view the log streams.
+
+**Understanding Auto-Generated Labels:**
+You do not need to manually define identifiers when querying; Alloy automatically tags your logs based on your configuration file before shipping them to Loki:
+* `instance="lynx-LOQ-15IRX9"`: Alloy dynamically fetches the operating system's hostname and applies it to all telemetry.
+* `job="integrations/node_exporter"`: Alloy's `local.file_match` block is configured to group standard Linux host logs (like `/var/log/auth.log` or `syslog`) under this default integration name.
+
+**Example Queries:**
+* **View all logs for this host:**
+  `{instance="lynx-LOQ-15IRX9"}`
+* **Filter for errors within the host logs:**
+  `{instance="lynx-LOQ-15IRX9"} |= "error"`
+* **View systemd logs for a specific service (e.g., SSH):**
+  `{unit="ssh.service"}`
+* **Count log lines per unit over time (Metric Aggregation):**
+  `sum by (unit) (rate({instance="lynx-LOQ-15IRX9"}[5m]))`
+
 ---
 
 ## 7. Known Issues / Open Items
