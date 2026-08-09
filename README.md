@@ -50,6 +50,7 @@ echo "deb [signed-by=/etc/apt/keyrings/grafana.asc] https://apt.grafana.com stab
 
 sudo apt-get update
 sudo apt-get install alloy
+systemctl start alloy
 ```
 
 ### Configuration (`/etc/alloy/config.alloy`)
